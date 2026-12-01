@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101a2b">
+  <title>Paris Vélib' Mobility Analytics</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="Paris Vélib' Mobility Analytics home">
+      <span class="brand-mark">V</span>
+      <span><strong>Vélib' Mobility</strong><small>PARIS OPEN DATA PROJECT</small></span>
+    </a>
+    <div class="topbar-right">
+      <span class="live-indicator"><i></i> Local dashboard</span>
+      <button id="refreshButton" class="button button-light" type="button">Refresh dashboard</button>
+    </div>
+  </header>
+
+  <main id="top" class="page-shell">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">URBAN MOBILITY · DATA ANALYTICS</p>
+        <h1>Understand how bicycles move through the city.</h1>
+        <p class="hero-description">Explore Vélib' station availability, identify low-stock stations and build a time series from snapshots collected over time.</p>
+        <div class="hero-meta"><span>Source: Vélib' Métropole GBFS</span><span>Storage: SQLite</span><span>Charts: Matplotlib</span></div>
+      </div>
+      <div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="hero-bike">🚲</div><span class="spark spark-one">✦</span><span class="spark spark-two">✧</span></div>
+    </section>
+
+    <section class="section-heading">
+      <div><p class="eyebrow">NETWORK SNAPSHOT</p><h2>Latest collected overview</h2></div>
+      <p id="lastUpdated" class="muted">No snapshot collected yet</p>
+    </section>
+
+    <section class="metric-grid" aria-label="Network summary">
+      <article class="metric-card"><span class="metric-label">Stations recorded</span><strong id="stationCount">—</strong><span class="metric-note">In the latest collection</span></article>
+      <article class="metric-card"><span class="metric-label">Bicycles available</span><strong id="bikeCount">—</strong><span id="bikeSplit" class="metric-note">Mechanical and electric</span></article>
+      <article class="metric-card"><span class="metric-label">Low availability</span><strong id="lowCount">—</strong><span class="metric-note">2 bikes or fewer per station</span></article>
+      <article class="metric-card"><span class="metric-label">Free docks</span><strong id="dockCount">—</strong><span class="metric-note">Available return spaces</span></article>
+    </section>
+
+    <section class="chart-grid">
+      <article class="panel chart-panel">
+        <div class="panel-heading"><div><p class="eyebrow">STATION COMPARISON</p><h3>Where are the most bikes?</h3></div><span class="chart-tag">Latest snapshot</span></div>
+        <img id="stationChart" class="chart-image" alt="Bar chart of stations with the most available bicycles" hidden>
+        <p id="stationChartEmpty" class="chart-empty">Collect your first snapshot to generate this chart.</p>
+      </article>
+      <article class="panel chart-panel">
+        <div class="panel-heading"><div><p class="eyebrow">TIME SERIES</p><h3>Availability over time</h3></div><span class="chart-tag">Collected snapshots</span></div>
+        <img id="historyChart" class="chart-image" alt="Line chart of total bicycles available across collection snapshots" hidden>
+        <p id="historyChartEmpty" class="chart-empty">Collect snapshots repeatedly to build a historical trend.</p>
+      </article>
+    </section>
+
+    <section class="panel station-panel">
+      <div class="table-heading">
+        <div><p class="eyebrow">STATION EXPLORER</p><h2>Availability by station</h2><p class="muted table-subtitle">Search station names or filter by current bicycle availability.</p></div>
+        <div class="filters"><label class="sr-only" for="stationSearch">Search stations</label><input id="stationSearch" type="search" placeholder="Search a station..."><label class="sr-only" for="availabilityFilter">Filter availability</label><select id="availabilityFilter"><option value="all">All stations</option><option value="low">Low availability (≤ 2 bikes)</option><option value="available">More than 2 bikes</option></select></div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Station</th><th>Bikes</th><th>Mechanical</th><th>Electric</th><th>Free docks</th><th>Capacity</th><th>Status</th></tr></thead>
+          <tbody id="stationRows"><tr><td colspan="7" class="empty-cell">No data yet. Run the collector first.</td></tr></tbody>
+        </table>
+      </div>
+      <p id="tableFootnote" class="table-footnote">The table shows up to 1,000 stations from the latest saved snapshot.</p>
+    </section>
+
+    <section class="method-note">
+      <div class="method-icon">i</div>
+      <div><strong>How to read this dashboard</strong><p>Low availability is defined here as two or fewer bicycles at a station in the latest snapshot. These are point-in-time operational indicators, not proof of persistent shortages. Collect data repeatedly before drawing conclusions about trends.</p></div>
+    </section>
+
+    <footer class="footer"><span>PARIS VÉLIB' MOBILITY ANALYTICS</span><span>Built for learning and reproducible analysis</span></footer>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
